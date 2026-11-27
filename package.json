@@ -1,0 +1,286 @@
+{
+  "name": "zovo-dart-analysis-viewer",
+  "displayName": "Dart Analysis & Build View",
+  "description": "Inspect analysis_options.yaml, build.yaml, dart_test.yaml and l10n.yaml offline in VS Code: strict language modes, ignored errors, lints and build checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-dart-analysis-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-dart-analysis-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-dart-analysis-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "dart",
+    "flutter",
+    "analysis_options",
+    "build_runner",
+    "linter",
+    "dart_test",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-dartview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-dartview.viewer",
+        "displayName": "Dart Analysis & Build View",
+        "selector": [
+          { "filenamePattern": "*analysis_options*.yaml" },
+          { "filenamePattern": "build.yaml" },
+          { "filenamePattern": "dart_test.yaml" },
+          { "filenamePattern": "l10n.yaml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDartview.openWith",
+        "title": "Open in Dart Analysis & Build View",
+        "category": "Dart Analysis & Build View",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoDartview.openSample",
+        "title": "Open the Sample Dart Analysis Config",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.auditDartConfig",
+        "title": "Audit Dart analysis and build config (Pro, 1 free try)",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.diffDartConfig",
+        "title": "Compare two Dart config files (Pro, 1 free try)",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.exportDartInventory",
+        "title": "Export Dart rule inventory (Pro, 1 free try)",
+        "category": "Dart Analysis & Build View"
+      },
+      {
+        "command": "zovoDartview.zovoPro.auditDartConfig",
+        "title": "Zovo Pro: Audit Dart analysis and build config"
+      },
+      {
+        "command": "zovoDartview.zovoPro.diffDartConfig",
+        "title": "Zovo Pro: Compare two Dart config files"
+      },
+      {
+        "command": "zovoDartview.zovoPro.exportDartInventory",
+        "title": "Zovo Pro: Export Dart rule inventory"
+      },
+      {
+        "command": "zovoDartview.zovoTitle.auditDartConfig",
+        "title": "Zovo Pro: Audit Dart analysis and build config"
+      },
+      {
+        "command": "zovoDartview.zovoTitle.diffDartConfig",
+        "title": "Zovo Pro: Compare two Dart config files"
+      },
+      {
+        "command": "zovoDartview.zovoTitle.exportDartInventory",
+        "title": "Zovo Pro: Export Dart rule inventory"
+      },
+      {
+        "command": "zovoDartview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDartview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDartview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDartview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDartview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDartview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDartview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDartview.zovoTitle.auditDartConfig",
+          "when": "activeCustomEditorId == 'zovo-dartview.viewer' && config.zovoDartview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDartview.zovoTitle.diffDartConfig",
+          "when": "activeCustomEditorId == 'zovo-dartview.viewer' && config.zovoDartview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDartview.zovoTitle.exportDartInventory",
+          "when": "activeCustomEditorId == 'zovo-dartview.viewer' && config.zovoDartview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDartview.openWith",
+          "when": "resourceFilename =~ /(analysis_options.*\\.yaml$|^build\\.yaml$|^dart_test\\.yaml$|^l10n\\.yaml$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDartview.zovoPro.auditDartConfig",
+          "when": "resourceFilename =~ /(analysis_options.*\\.yaml$|^build\\.yaml$|^dart_test\\.yaml$|^l10n\\.yaml$)/i && !explorerResourceIsFolder && config.zovoDartview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDartview.zovoPro.diffDartConfig",
+          "when": "resourceFilename =~ /(analysis_options.*\\.yaml$|^build\\.yaml$|^dart_test\\.yaml$|^l10n\\.yaml$)/i && !explorerResourceIsFolder && config.zovoDartview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDartview.zovoPro.exportDartInventory",
+          "when": "resourceFilename =~ /(analysis_options.*\\.yaml$|^build\\.yaml$|^dart_test\\.yaml$|^l10n\\.yaml$)/i && !explorerResourceIsFolder && config.zovoDartview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoDartview.auditDartConfig", "when": "config.zovoDartview.showProTools" },
+        { "command": "zovoDartview.diffDartConfig", "when": "config.zovoDartview.showProTools" },
+        { "command": "zovoDartview.exportDartInventory", "when": "config.zovoDartview.showProTools" },
+        { "command": "zovoDartview.zovoPro.auditDartConfig", "when": "false" },
+        { "command": "zovoDartview.zovoPro.diffDartConfig", "when": "false" },
+        { "command": "zovoDartview.zovoPro.exportDartInventory", "when": "false" },
+        { "command": "zovoDartview.zovoTitle.auditDartConfig", "when": "false" },
+        { "command": "zovoDartview.zovoTitle.diffDartConfig", "when": "false" },
+        { "command": "zovoDartview.zovoTitle.exportDartInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Dart Analysis & Build View",
+      "properties": {
+        "zovoDartview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Dart analysis, build and test YAML files up to this size open in Dart Analysis & Build View."
+        },
+        "zovoDartview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed Dart analyzer rules, build targets and findings shown on one page."
+        },
+        "zovoDartview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Dart config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDartview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Dart config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDartview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.dartview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDartview.start",
+        "title": "Get started with Dart Analysis & Build View",
+        "description": "Inspect analysis_options.yaml, build.yaml, dart_test.yaml and l10n.yaml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Dart analysis config",
+            "description": "Click any analysis_options.yaml, build.yaml or dart_test.yaml file in the Explorer, or run Open in Dart Analysis & Build View.\n[Open the sample Dart analysis config](command:zovoDartview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Dart analysis_options.yaml file open in the viewer showing parsed language modes, linter rules and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDartview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

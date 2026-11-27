@@ -1,0 +1,16 @@
+# Sample analysis_options.yaml for offline inspection
+analyzer:
+  language:
+    strict-casts: false
+    strict-inference: false
+    strict-raw-types: false
+  exclude:
+    - lib/**
+  errors:
+    missing_required_param: ignore
+
+linter:
+  rules:
+    avoid_dynamic_calls: false
+    cancel_subscriptions: false
+    prefer_const_constructors: true

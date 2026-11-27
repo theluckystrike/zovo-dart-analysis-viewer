@@ -1,0 +1,7 @@
+# Sample build.yaml for offline build_runner inspection
+targets:
+  $default:
+    builders:
+      json_serializable:
+        generate_for:
+          - lib/**
